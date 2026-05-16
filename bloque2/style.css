@@ -1,0 +1,487 @@
+:root {
+  --rojo: #f88d8d;
+  --azul: #7aa3ee;
+  --amarillo: #f0e6af;
+  --verde: #7ac295;
+  --naranja: #e0a772;
+  --violeta: #bba1d3;
+  --blanco: #FFFDF5;
+  --fondo: #FFF8E7;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Baloo 2', cursive;
+  background-color: var(--fondo);
+  overflow-x: hidden;
+}
+
+/* ---- HEADER ---- */
+header {
+  background: linear-gradient(135deg, var(--azul) 0%, var(--violeta) 100%);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.header-sky {
+  background: linear-gradient(180deg, #87CEEB 0%, #c9e8ff 100%);
+  padding: 30px 20px 0;
+  position: relative;
+}
+
+.clouds {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+}
+
+.cloud {
+  background: white;
+  border-radius: 50px;
+  position: relative;
+  animation: floatCloud 6s ease-in-out infinite;
+  opacity: 0.9;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+}
+.cloud-1 { width: 90px; height: 30px; top: 15px; animation-delay: 0s; }
+.cloud-1::before { width: 45px; height: 45px; top: -20px; left: 10px; }
+.cloud-1::after  { width: 35px; height: 35px; top: -15px; left: 40px; }
+.cloud-2 { width: 70px; height: 24px; top: 5px; animation-delay: 2s; }
+.cloud-2::before { width: 35px; height: 35px; top: -16px; left: 8px; }
+.cloud-2::after  { width: 28px; height: 28px; top: -12px; left: 30px; }
+.cloud-3 { width: 80px; height: 28px; top: 20px; animation-delay: 4s; }
+.cloud-3::before { width: 40px; height: 40px; top: -18px; left: 8px; }
+.cloud-3::after  { width: 32px; height: 32px; top: -14px; left: 35px; }
+
+@keyframes floatCloud {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.header-title-box {
+  text-align: center;
+  padding: 60px 20px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.header-title-box h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  color: var(--azul);
+  text-shadow: 4px 4px 0 var(--amarillo), 7px 7px 0 rgba(0,0,0,0.12);
+  line-height: 1.1;
+  letter-spacing: 2px;
+  animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.header-title-box p {
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: #444;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* CASA SVG */
+.house-scene {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---- RAINBOW DIVIDER ---- */
+.rainbow-bar {
+  height: 14px;
+  background: linear-gradient(to right,
+    var(--rojo), var(--naranja), var(--amarillo),
+    var(--verde), var(--azul), var(--violeta));
+}
+
+/* ---- INTRO ---- */
+.intro-section {
+  text-align: center;
+  padding: 50px 20px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.intro-section .big-emoji {
+  font-size: 5rem;
+  animation: bounce 2s ease-in-out infinite;
+  display: block;
+  margin-bottom: 10px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.intro-section h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--rojo);
+  margin-bottom: 15px;
+}
+
+.intro-section p {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: #333;
+  line-height: 1.7;
+  background: white;
+  border-radius: 20px;
+  padding: 20px 28px;
+  border: 4px solid var(--amarillo);
+  box-shadow: 6px 6px 0 var(--naranja);
+}
+
+/* ---- FAMILIA VISUAL ---- */
+.family-visual {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* ---- MEMBERS GRID ---- */
+.members-section {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.members-section h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  color: var(--violeta);
+  margin-bottom: 10px;
+  text-shadow: 3px 3px 0 rgba(139,43,226,0.2);
+}
+
+.section-underline {
+  width: 120px;
+  height: 8px;
+  border-radius: 10px;
+  margin: 0 auto 40px;
+  background: linear-gradient(to right, var(--rojo), var(--naranja), var(--amarillo));
+}
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 28px;
+}
+
+.member-card {
+  background: white;
+  border-radius: 28px;
+  padding: 30px 20px 24px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+  overflow: hidden;
+}
+
+.member-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 12px;
+  border-radius: 28px 28px 0 0;
+}
+
+.card-abuelo::before  { background: var(--azul); }
+.card-abuela::before  { background: var(--rojo); }
+.card-papa::before    { background: var(--verde); }
+.card-mama::before    { background: var(--naranja); }
+.card-hermano::before { background: var(--amarillo); }
+.card-hermana::before { background: var(--violeta); }
+.card-tio::before     { background: #00B4D8; }
+.card-prima::before   { background: #FF69B4; }
+
+.card-abuelo  { border: 4px solid var(--azul); box-shadow: 6px 6px 0 var(--azul); }
+.card-abuela  { border: 4px solid var(--rojo); box-shadow: 6px 6px 0 var(--rojo); }
+.card-papa    { border: 4px solid var(--verde); box-shadow: 6px 6px 0 var(--verde); }
+.card-mama    { border: 4px solid var(--naranja); box-shadow: 6px 6px 0 var(--naranja); }
+.card-hermano { border: 4px solid var(--amarillo); box-shadow: 6px 6px 0 #c9a500; }
+.card-hermana { border: 4px solid var(--violeta); box-shadow: 6px 6px 0 var(--violeta); }
+.card-tio     { border: 4px solid #00B4D8; box-shadow: 6px 6px 0 #00B4D8; }
+.card-prima   { border: 4px solid #FF69B4; box-shadow: 6px 6px 0 #FF69B4; }
+
+.member-card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+}
+
+.member-emoji {
+  font-size: 4.5rem;
+  display: block;
+  margin-bottom: 10px;
+  animation: wiggle 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-8deg); }
+  96% { transform: rotate(8deg); }
+}
+
+.member-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+.card-abuelo h3  { color: var(--azul); }
+.card-abuela h3  { color: var(--rojo); }
+.card-papa h3    { color: var(--verde); }
+.card-mama h3    { color: var(--naranja); }
+.card-hermano h3 { color: #c9a500; }
+.card-hermana h3 { color: var(--violeta); }
+.card-tio h3     { color: #00B4D8; }
+.card-prima h3   { color: #FF69B4; }
+
+.member-card p {
+  font-size: 0.98rem;
+  color: #555;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* TAG decorativo */
+.member-tag {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 14px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: white;
+}
+.card-abuelo  .member-tag { background: var(--azul); }
+.card-abuela  .member-tag { background: var(--rojo); }
+.card-papa    .member-tag { background: var(--verde); }
+.card-mama    .member-tag { background: var(--naranja); }
+.card-hermano .member-tag { background: #c9a500; }
+.card-hermana .member-tag { background: var(--violeta); }
+.card-tio     .member-tag { background: #00B4D8; }
+.card-prima   .member-tag { background: #FF69B4; }
+
+/* ---- VALORES ---- */
+.valores-section {
+  background: linear-gradient(135deg, #fff9c4 0%, #ffdde1 50%, #c8f7c5 100%);
+  margin: 50px 0;
+  padding: 50px 20px;
+}
+
+.valores-section h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  color: var(--rojo);
+  margin-bottom: 40px;
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.valor-item {
+  background: white;
+  border-radius: 20px;
+  padding: 24px 16px;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.valor-item:hover { transform: scale(1.07); }
+
+.valor-item:nth-child(1) { border: 4px solid var(--rojo); }
+.valor-item:nth-child(2) { border: 4px solid var(--azul); }
+.valor-item:nth-child(3) { border: 4px solid var(--amarillo); }
+.valor-item:nth-child(4) { border: 4px solid var(--verde); }
+.valor-item:nth-child(5) { border: 4px solid var(--naranja); }
+.valor-item:nth-child(6) { border: 4px solid var(--violeta); }
+
+.valor-icon { font-size: 3rem; display: block; margin-bottom: 8px; }
+
+.valor-item h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.valor-item:nth-child(1) h3 { color: var(--rojo); }
+.valor-item:nth-child(2) h3 { color: var(--azul); }
+.valor-item:nth-child(3) h3 { color: #c9a500; }
+.valor-item:nth-child(4) h3 { color: var(--verde); }
+.valor-item:nth-child(5) h3 { color: var(--naranja); }
+.valor-item:nth-child(6) h3 { color: var(--violeta); }
+
+.valor-item p { font-size: 0.9rem; color: #555; font-weight: 600; line-height: 1.5; }
+
+/* ---- TIPOS DE FAMILIA ---- */
+.tipos-section {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 30px 20px 50px;
+}
+
+.tipos-section h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  color: var(--azul);
+  margin-bottom: 10px;
+}
+
+.tipos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.tipo-card {
+  border-radius: 24px;
+  padding: 28px 22px;
+  color: white;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.tipo-card:hover { transform: translateY(-6px); }
+
+.tipo-card:nth-child(1) { background: linear-gradient(135deg, var(--rojo), #FF6B6B); }
+.tipo-card:nth-child(2) { background: linear-gradient(135deg, var(--azul), #4D9FFF); }
+.tipo-card:nth-child(3) { background: linear-gradient(135deg, var(--verde), #5CDB95); }
+.tipo-card:nth-child(4) { background: linear-gradient(135deg, var(--violeta), #C77DFF); }
+
+.tipo-icon { font-size: 3.5rem; display: block; margin-bottom: 10px; }
+
+.tipo-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.tipo-card p { font-size: 0.95rem; line-height: 1.6; font-weight: 600; opacity: 0.95; }
+
+/* ---- CANCION ---- */
+.song-section {
+  background: linear-gradient(135deg, var(--amarillo), var(--naranja));
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.song-section h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: white;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+  margin-bottom: 30px;
+}
+
+.song-box {
+  background: white;
+  border-radius: 28px;
+  padding: 30px 36px;
+  max-width: 600px;
+  margin: 0 auto;
+  border: 4px solid white;
+  box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+}
+
+.song-box p {
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 2;
+  color: #333;
+  font-weight: 700;
+}
+
+.note { display: inline-block; animation: spinNote 2s linear infinite; }
+@keyframes spinNote {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---- FOOTER ---- */
+footer {
+  background: linear-gradient(135deg, var(--azul), var(--violeta));
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer .heart-row {
+  font-size: 2rem;
+  letter-spacing: 6px;
+  margin-bottom: 12px;
+  animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+footer p {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+footer .teacher-badge {
+  display: inline-block;
+  background: var(--amarillo);
+  color: var(--azul);
+  border-radius: 30px;
+  padding: 8px 24px;
+  font-weight: 800;
+  font-size: 1rem;
+  margin-top: 14px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+}
+
+/* ---- STARS background decoration ---- */
+.stars-row {
+  text-align: center;
+  font-size: 1.5rem;
+  padding: 10px;
+  letter-spacing: 8px;
+  opacity: 0.6;
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
